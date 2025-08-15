@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.ReservationMapper">
+
+  <!-- 予約を追加 -->
+  <insert id="insert" parameterType="com.example.demo.Reservation">
+    INSERT INTO reservation (
+      user_id,
+      care_plan_id,
+      reservation_date,
+      reservation_time,
+      status,
+      memo,
+      created_at,
+      updated_at
+    )
+    VALUES (
+      #{userId},
+      #{carePlanId},
+      #{reservationDate},
+      #{reservationTime},
+      #{status},
+      #{memo},
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP
+    )
+  </insert>
+  
+  <!-- ※現状使用していない(後に施術時間に応じて枠消費するため変更) -->
+  <!-- 予約枠の日付、時間、施術時間の取得 -->
+  <select id="findDetailsByDate" parameterType="java.time.LocalDate" resultType="com.example.demo.Reservation">
+    SELECT
+      r.reservation_date AS reservationDate,
+      r.reservation_time AS reservationTime,
+      r.care_plan_id AS carePlanId,
+      t.duration_minutes AS durationMinutes
+    FROM reservation r
+    JOIN care_plan c ON r.care_plan_id = c.id
+    JOIN treatment t ON c.treatment_id = t.id
+    WHERE r.reservation_date = #{date}
+  </select>
+
+  <!-- 指定日ごとの予約件数を取得 -->
+  <select id="countByReservationDate" parameterType="java.time.LocalDate" resultType="int">
+    SELECT COUNT(*)
+    FROM reservation
+    WHERE reservation_date = #{date}
+  </select>
+
+  <!-- 重複予約件数を取得 -->
+  <select id="countOverlappingReservations" parameterType="map" resultType="int">
+    SELECT COUNT(*)
+    FROM reservation
+    WHERE reservation_date = #{reservationDate}
+      AND (
+        reservation_time &lt; #{endTime}
+        AND (reservation_time + interval '30 minutes') &gt; #{startTime}
+      )
+  </select>
+
+</mapper>

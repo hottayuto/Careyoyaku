@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>予約一覧</title>
+    <link rel="stylesheet" href="../static/css/admin_reservations.css">
+</head>
+<body>
+    <h2 class="page-title">予約一覧</h2>
+
+    <!-- 🔍 検索 -->
+    <div class="search-container">
+        <input type="text" placeholder="ユーザー名で検索" class="search-input">
+        <button class="search-button">検索</button>
+    </div>
+
+    <!-- 予約枠（ユーザー単位） -->
+    <div class="reservation-wrapper">
+        <div class="user-name">山田 太郎</div>
+
+        <!-- 予約枠1 -->
+        <div class="reservation-card">
+            <div class="reservation-info">
+                <div class="reservation-date-time">2025/08/12 14:00</div>
+                <div class="reservation-treatment">全身脱毛 (1/8回目)</div>
+            </div>
+            <button class="cancel-btn">キャンセル</button>
+        </div>
+
+        <!-- 予約枠2 -->
+        <div class="reservation-card">
+            <div class="reservation-info">
+                <div class="reservation-date-time">2025/09/10 10:30</div>
+                <div class="reservation-treatment">VIO脱毛 (2/5回目)</div>
+            </div>
+            <button class="cancel-btn">キャンセル</button>
+        </div>
+    </div>
+
+    <div class="reservation-wrapper">
+        <div class="user-name">佐藤 花子</div>
+
+        <div class="reservation-card">
+            <div class="reservation-info">
+                <div class="reservation-date-time">2025/08/15 11:00</div>
+                <div class="reservation-treatment">顔脱毛 (3/6回目)</div>
+            </div>
+            <button class="cancel-btn">キャンセル</button>
+        </div>
+    </div>
+</body>
+</html>

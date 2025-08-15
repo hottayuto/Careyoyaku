@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ユーザー一覧</title>
+    <link rel="stylesheet" href="../static/css/admin_users.css">
+</head>
+<body>
+    <h2 class="page-title">ユーザー一覧</h2>
+
+    <div class="search-container">
+        <input type="text" placeholder="ユーザー名で検索" class="search-input">
+        <button class="search-button">検索</button>
+    </div>
+    
+    <div class="user-table-container">
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>ユーザー名</th>
+                    <th>メールアドレス</th>
+                    <th>残り施術回数</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>山田 太郎</td>
+                    <td>yamada@example.com</td>
+                    <td>3回</td>
+                    <td>
+                        <button class="edit-btn">編集</button>
+                        <button class="delete-btn">削除</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>佐藤 花子</td>
+                    <td>satou@example.com</td>
+                    <td>5回</td>
+                    <td>
+                        <button class="edit-btn">編集</button>
+                        <button class="delete-btn">削除</button>
+                    </td>
+                </tr>
+                <!-- 他のユーザーも続けて追加 -->
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
